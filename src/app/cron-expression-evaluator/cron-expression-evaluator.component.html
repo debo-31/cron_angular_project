@@ -1,0 +1,39 @@
+<div class="cron-evaluator">
+  <label for="cronInput">Cron Expression</label>
+  <input 
+    id="cronInput" 
+    type="text" 
+    [(ngModel)]="cronExpression" 
+    (ngModelChange)="onCronChange($event)" 
+    placeholder="e.g., 0 15 12 1 JAN MON" 
+  />
+
+  <div class="parsed-fields">
+    <h4>Parsed Fields</h4>
+    <div class="cron-field" [class.active]="activeFields.seconds">
+      <strong>Seconds:</strong> {{ cronFields.seconds }} 
+      <span *ngIf="activeFields.seconds">(active)</span>
+    </div>
+    <div class="cron-field" [class.active]="activeFields.minutes">
+      <strong>Minutes:</strong> {{ cronFields.minutes }} 
+      <span *ngIf="activeFields.minutes">(active)</span>
+    </div>
+    <div class="cron-field" [class.active]="activeFields.hours">
+      <strong>Hours:</strong> {{ cronFields.hours }} 
+      <span *ngIf="activeFields.hours">(active)</span>
+    </div>
+    <div class="cron-field" [class.active]="activeFields.days">
+      <strong>Days:</strong> {{ cronFields.days }} 
+      <span *ngIf="activeFields.days">(active)</span>
+    </div>
+    <div class="cron-field" [class.active]="activeFields.month">
+      <strong>Month:</strong> {{ cronFields.month }} 
+      <span *ngIf="activeFields.month">(active)</span>
+    </div>
+    <div class="cron-field" [class.active]="activeFields.dayOfWeek">
+      <strong>Day of Week:</strong> {{ cronFields.dayOfWeek }} 
+      <span *ngIf="activeFields.dayOfWeek">(active)</span>
+    </div>
+  </div>
+</div>
+  
